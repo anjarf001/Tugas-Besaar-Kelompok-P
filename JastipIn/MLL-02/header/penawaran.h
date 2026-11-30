@@ -105,6 +105,7 @@ void printPenawaran(ListPenawaran L);
 
 
 //baru oprasi primitif saja belum ada tambahan!!!
+//oprasi umum akan diisi oleh anjar
 
 
 
