@@ -1,5 +1,5 @@
-#ifndef KRS_H_INCLUDED
-#define KRS_H_INCLUDED
+#ifndef PENAWARAN_H_INCLUDED
+#define PENAWARAN_H_INCLUDED
 #include "penyedia.h"
 #include "barang.h"
 #include <string>
@@ -107,6 +107,66 @@ void printPenawaran(ListPenawaran L);
 //baru oprasi primitif saja belum ada tambahan!!!
 //oprasi umum akan diisi oleh anjar
 
+// BAGIAN 2 : FUNGSIONAL UMUM MLL
+// (operasi yang melibatkan ketiga list: penyedia, barang, penawaran)
+// diisii oleh anjar
+
+bool hubungkanPenawaran(ListPenyedia LP, ListBarang LB, ListPenawaran &LR,
+                        string idPenyedia, string idBarang, infotypePenawaran x);
+/* I.S. terdefinisi list penyedia LP, list barang LB, list penawaran LR (LMK),
+        id penyedia, id barang, dan info penawaran x
+   F.S. jika penyedia dan barang ditemukan dan belum pernah dihubungkan,
+        penawaran baru ditambahkan di akhir LR dan fungsi mengembalikan true,
+        selain itu LR tidak berubah dan fungsi mengembalikan false */
+
+bool hapusPenawaran(ListPenawaran &LR, string idPenyedia, string idBarang);
+/* I.S. terdefinisi list penawaran LR (LMK), id penyedia dan id barang
+   F.S. jika penawaran antara penyedia dan barang tersebut ada, elemennya dihapus dari LR
+        dan memorinya dikembalikan lalu fungsi mengembalikan true,
+        selain itu LR tidak berubah dan fungsi mengembalikan false */
+
+bool hapusPenyediaMLL(ListPenyedia &LP, ListPenawaran &LR, string idPenyedia);
+/* I.S. terdefinisi list penyedia LP dan list penawaran LR (LMK) dan id penyedia
+   F.S. jika penyedia ditemukan, SEMUA penawaran milik penyedia tersebut dihapus dari LR
+        lalu penyedia dihapus dari LP, fungsi mengembalikan true,
+        selain itu list tidak berubah dan fungsi mengembalikan false.
+        (hapus parent harus menghapus relasinya agar tidak ada pointer menggantung) */
+
+bool hapusBarangMLL(ListBarang &LB, ListPenawaran &LR, string idBarang);
+/* I.S. terdefinisi list barang LB dan list penawaran LR (LMK) dan id barang
+   F.S. jika barang ditemukan, SEMUA penawaran yang memuat barang tersebut dihapus dari LR
+        lalu barang dihapus dari LB, fungsi mengembalikan true,
+        selain itu list tidak berubah dan fungsi mengembalikan false */
+
+int countBarangPenyedia(ListPenawaran LR, adrPenyedia P);
+/* I.S. terdefinisi list penawaran LR (LMK) dan alamat penyedia P
+   F.S. mengembalikan jumlah barang yang ditawarkan oleh penyedia P, 0 jika tidak ada */
+
+int countPenyediaBarang(ListPenawaran LR, adrBarang B);
+/* I.S. terdefinisi list penawaran LR (LMK) dan alamat barang B
+   F.S. mengembalikan jumlah penyedia yang menawarkan barang B, 0 jika tidak ada */
+
+void printBarangDariPenyedia(ListPenawaran LR, adrPenyedia P);
+/* I.S. terdefinisi list penawaran LR (LMK) dan alamat penyedia P
+   F.S. menampilkan semua barang yang ditawarkan penyedia P beserta harga, stok, status,
+        atau pesan tidak ada barang jika penyedia belum punya penawaran */
+
+void printPenyediaDariBarang(ListPenawaran LR, adrBarang B);
+/* I.S. terdefinisi list penawaran LR (LMK) dan alamat barang B
+   F.S. menampilkan semua penyedia yang menawarkan barang B beserta harga, stok, status,
+        atau pesan tidak ada penyedia jika barang belum ditawarkan siapapun */
+
+void printSemuaPenyediaBeserta(ListPenyedia LP, ListPenawaran LR);
+/* I.S. terdefinisi list penyedia LP dan list penawaran LR (LMK)
+   F.S. menampilkan setiap penyedia beserta daftar barang yang ditawarkannya
+        (tampilan khas MLL: parent lalu child-nya) */
+
+// ---------------------------------------------------------------------
+// PEMBERSIHAN MEMORI
+// ---------------------------------------------------------------------
+void hapusSemuaPenawaran(ListPenawaran &L);
+/* I.S. terdefinisi list LMK yang mungkin kosong
+   F.S. semua elemen list dihapus dan memorinya dikembalikan, list menjadi kosong */
 
 
 #endif // KRS_H_INCLUDED
