@@ -16,7 +16,7 @@ struct infotypeTransaksi
     string statusBayar; // contoh: "Lunas" atau "Belum Lunas"
 };
 
-// pointer adrTransaksi: penunjuk alamat memori menuju suatu node di BST
+// pointer adrTransaksi penunjuk alamat memori menuju suatu node di BST
 typedef  struct nodeTransaksi *adrTransaksi;   
 
 // kerangka dari elemen node
@@ -34,45 +34,98 @@ struct TreeTransaksi
 };
 
 //primitif
-// inisialisasi tree baru dalam keadaan kosong (root = NULL)
-void createTreeTransaksi(TreeTransaksi &T);
-// Mengecek apakah tree masih kosong (mengembalikan true jika root == NULL)
-bool isEmptyTreeTransaksi(TreeTransaksi T);
-// Alokasi memori untuk membuat satu node transaksi baru beserta datanya (left & right = NULL)
-adrTransaksi createNodeTransaksi(infotypeTransaksi x);
-// menghapus memori node yang sudah tidak terpakai agar tidak terjadi memory leak
-void dealokasiTransaksi(adrTransaksi &P);
+void createTreeTransaksi(TreeTransaksi &T);     // inisialisasi tree baru dalam keadaan kosong (root = NULL)
+/* I.S. sembarang
+   F.S. terbentuk tree kosong: root bernilai NULL */
+
+bool isEmptyTreeTransaksi(TreeTransaksi T);`    // Mengecek apakah tree masih kosong (mengembalikan true jika root == NULL)
+/* I.S. terdefinisi tree BMK
+   F.S. mengembalikan true jika tree kosong dan false jika tree tidak kosong */
+
+
+adrTransaksi createNodeTransaksi(infotypeTransaksi x);      // Alokasi memori untuk membuat satu node transaksi baru beserta datanya (left & right = NULL)
+/* I.S. terdefinisi info x
+   F.S. mengembalikan alamat node baru yang sudah dialokasi
+        dengan info berisi x, left dan right bernilai NULL */
+
+void dealokasiTransaksi(adrTransaksi &P);       // menghapus memori node yang sudah tidak terpakai agar tidak terjadi memory leak
+/* I.S. terdefinisi node P yang sudah tidak dipakai
+   F.S. memori node P dikembalikan ke sistem dan P bernilai NULL */
 
 //insert
 void insertTransaksi(adrTransaksi &root, adrTransaksi P);
+/* I.S. terdefinisi tree BMK dan node P
+   F.S. node P tersisip pada posisi yang sesuai aturan BST berdasarkan hargaSatuan,
+        harga lebih kecil ke kiri, harga sama atau lebih besar ke kanan,
+        jika tree kosong maka P menjadi root */
 
 
 // search
-// Mencari node transaksi berdasarkan key hargaSatuan (lebih cepat karena membagi ruang pencarian)
-adrTransaksi findTransaksi(adrTransaksi root, int hargaSatuan);
-// Mencari transaksi dengan hargaSatuan termurah (menelusuri cabang paling kiri)
-adrTransaksi findMinTransaksi(adrTransaksi root);
-// Mencari transaksi dengan hargaSatuan termahal (menelusuri cabang paling kanan)
-adrTransaksi findMaxTransaksi(adrTransaksi root);
+adrTransaksi findTransaksi(adrTransaksi root, int hargaSatuan);     // Mencari node transaksi berdasarkan key hargaSatuan (lebih cepat karena membagi ruang pencarian)
+/* I.S. terdefinisi tree BMK dan harga satuan
+   F.S. mengembalikan alamat node yang cocok (yang pertama ditemui dari root
+        jika ada harga yang sama) atau NULL jika tidak ditemukan */
+
+adrTransaksi findMinTransaksi(adrTransaksi root);       // Mencari transaksi dengan hargaSatuan termurah (menelusuri cabang paling kiri)
+/* I.S. terdefinisi tree BMK
+   F.S. mengembalikan alamat node dengan harga satuan terkecil (paling kiri)
+        atau NULL jika tree kosong */
+
+adrTransaksi findMaxTransaksi(adrTransaksi root);       // Mencari transaksi dengan hargaSatuan termahal (menelusuri cabang paling kanan)
+/* I.S. terdefinisi tree BMK
+   F.S. mengembalikan alamat node dengan harga satuan terbesar (paling kanan)
+        atau NULL jika tree kosong */
 
 
 // delete
 void deleteTransaksi(adrTransaksi &root, int hargaSatuan);
+/* I.S. terdefinisi tree BMK dan harga satuan
+   F.S. node dengan harga satuan tersebut dihapus dan aturan BST tetap terjaga:
+        daun langsung dihapus, node dengan satu anak digantikan anaknya,
+        node dengan dua anak diganti info-nya dengan node terkecil subtree kanan
+        lalu node terkecil tersebut dihapus,
+        tree tidak berubah jika kosong atau harga tidak ditemukan */
 
 // traversal
 // Menampilkan detail satu data transaksi agar tidak menulis cout berulang kali
 void printInfoTransaksi(infotypeTransaksi x);
-// Traversal Left -> Root -> Right: menampilkan transaksi TERURUT dari hargaSatuan termurah ke termahal
+/* I.S. terdefinisi info x
+   F.S. menampilkan seluruh isi info x dalam satu baris */
+
 void inOrderTransaksi(adrTransaksi root);
-// Traversal Root -> Left -> Right: menampilkan dari akar dulu, cocok untuk melihat struktur hirarki tree
+/* I.S. terdefinisi tree BMK
+   F.S. jika tree tidak kosong menampilkan semua info dengan urutan
+        kiri, node, kanan (terurut naik berdasarkan harga satuan) */
+
 void preOrderTransaksi(adrTransaksi root);
-// Traversal Left -> Right -> Root: memproses anak terlebih dahulu sebelum parent
+/* I.S. terdefinisi tree BMK
+   F.S. jika tree tidak kosong menampilkan semua info dengan urutan
+        node, kiri, kanan */
+
 void postOrderTransaksi(adrTransaksi root);
+/* I.S. terdefinisi tree BMK
+   F.S. jika tree tidak kosong menampilkan semua info dengan urutan
+        kiri, kanan, node */
 
 // pendukung
 // Menghitung total seluruh node transaksi di dalam BST (bisa dipakai untuk fungsional total transaksi aplikasi)
 int countNodeTransaksi(adrTransaksi root);
-// Menghitung tinggi/kedalaman maksimum BST untuk mengetahui keseimbangan tree
-int heightTransaksi(adrTransaksi root);
+/* I.S. terdefinisi tree BMK
+   F.S. mengembalikan jumlah seluruh node (jumlah transaksi),
+        0 jika tree kosong */
 
-#endif // NILAIBST_H_INCLUDED
+int heightTransaksi(adrTransaksi root);
+/* I.S. terdefinisi tree BMK
+   F.S. mengembalikan tinggi tree (jumlah node pada lintasan terpanjang
+        dari root ke daun), 0 jika tree kosong */
+
+// pencarian semua harga yg sama dan pembersih memori
+int printTransaksiHarga(adrTransaksi root, int hargaSatuan);
+/* I.S. terdefinisi tree BMK dan harga satuan
+   F.S. menampilkan semua transaksi dengan harga satuan tersebut (termasuk yang kembar)
+        dan mengembalikan jumlahnya, 0 jika tidak ada */
+
+void hapusSemuaTransaksi(adrTransaksi &root);
+/* I.S. terdefinisi tree BMK
+   F.S. semua node dihapus dan memorinya dikembalikan, root bernilai NULL */
+#endif // TRANSAKSIBST_H_INCLUDED
