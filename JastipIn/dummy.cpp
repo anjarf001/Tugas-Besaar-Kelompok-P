@@ -1,114 +1,90 @@
 #include "dummy.h"
 
-namespace
-{
-    void appendKRS(ListMahasiswa &LM, ListMatakuliah &LMK, const string &nim, const string &kodeMK, const string &id, int semester, int tahunAkademik, const string &kelas)
-    /* I.S. mahasiswa dengan NIM dan mata kuliah dengan kode MK tersedia
-       F.S. elemen KRS baru ditambahkan ke daftar KRS mahasiswa dan terhubung ke mata kuliah */
-    {
-        addressM parent = findElm(LM, nim);
-        addressMK child = findElm(LMK, kodeMK);
-        infotypeK info = {id, kelas, "Aktif", semester, tahunAkademik};
-        addressK node = createElemen(info, child);
-        insertLast(parent->LK, node);
-    }
-
-    NilaiAkademik makeNilai(int id, const string &nim, const string &kodeMK, int tugas, int kuis, int uts, int uas)
-    /* I.S. identitas nilai dan seluruh komponen nilai terdefinisi
-       F.S. mengembalikan data nilai akademik dengan nilai akhir dan grade hasil perhitungan */
-    {
-        NilaiAkademik info;
-        info.idNilai = id;
-        info.nim = nim;
-        info.kodeMK = kodeMK;
-        info.semester = 7;
-        info.tahunAkademik = 2026;
-        info.nilaiTugas = tugas;
-        info.nilaiKuis = kuis;
-        info.nilaiUTS = uts;
-        info.nilaiUAS = uas;
-        hitungNilaiAkhir(info);
-        return info;
-    }
-}
-
-void dummyMahasiswa(ListMahasiswa &LM)
-/* I.S. LM terdefinisi dan kosong
-   F.S. LM berisi 5 mahasiswa dengan relasi DLL */
-{
-    const infotypeM data[] = {
-        {"Andi Saputra", "231001", "Informatika", 2023},
-        {"Budi Santoso", "231002", "Informatika", 2023},
-        {"Citra Lestari", "231003", "Sistem Informasi", 2023},
-        {"Dinda Putri", "231004", "Informatika", 2023},
-        {"Eko Pratama", "231005", "Sistem Informasi", 2023}
+// PARENT: penyedia (DLL), 5 data
+void dummyPenyedia(ListPenyedia &LP) {
+    infotypePenyedia data[5] = {
+        {"P01", "Rina Jastip",   "Tokyo"},
+        {"P02", "Budi Titip",    "Seoul"},
+        {"P03", "Sari Global",   "Singapura"},
+        {"P04", "Dimas Trip",    "Bangkok"},
+        {"P05", "Maya Express",  "Kuala Lumpur"}
     };
 
-    for (unsigned int i = 0; i < sizeof(data) / sizeof(data[0]); ++i) {
-        addressM node = createElemen(data[i]);
-        insertLast(LM, node);
+    for (int i = 0; i < 5; i++) {
+        insertLastPenyedia(LP, createElmPenyedia(data[i]));
     }
 }
 
-void dummyMatakuliah(ListMatakuliah &LMK)
-/* I.S. LMK terdefinisi dan kosong
-   F.S. LMK berisi 5 mata kuliah dalam SLL */
-{
-    const infotypeMK data[] = {
-        {"Algoritma dan Pemrograman", "IF101", 3, 1},
-        {"Struktur Data", "IF102", 3, 2},
-        {"Basis Data", "IF103", 3, 3},
-        {"Pemrograman Berorientasi Objek", "IF104", 3, 3},
-        {"Jaringan Komputer", "IF105", 3, 4}
+// CHILD: barang (SLL), 5 data
+void dummyBarang(ListBarang &LB) {
+    infotypeBarang data[5] = {
+        {"B01", "Matcha Kit Kat",    "Makanan"},
+        {"B02", "Sunscreen Biore",   "Skincare"},
+        {"B03", "Tas Lipat Uniqlo",  "Fashion"},
+        {"B04", "Ramyeon Samyang",   "Makanan"},
+        {"B05", "Cushion Laneige",   "Skincare"}
     };
 
-    for (unsigned int i = 0; i < sizeof(data) / sizeof(data[0]); ++i) {
-        addressMK node = createElemen(data[i]);
-        insertLast(LMK, node);
+    for (int i = 0; i < 5; i++) {
+        insertLastBarang(LB, createElmBarang(data[i]));
     }
 }
 
-void dummyKRS(ListMahasiswa &LM, ListMatakuliah &LMK)
-/* I.S. LM berisi 5 mahasiswa dan LMK berisi 5 mata kuliah
-   F.S. KRS mahasiswa terhubung ke mata kuliah; total 10 relasi */
-{
-    addressM parent = LM.first;
-    while (parent != NULL) {
-        CreateList(parent->LK);
-        parent = parent->next;
+// RELASI: penawaran (DLL), 12 data
+// Fungsi bantu: mencari penyedia dan barang dulu, relasi hanya dibuat bila keduanya ditemukan
+void tambahPenawaranDummy(ListPenyedia &LP, ListBarang &LB, ListPenawaran &LR, string idPenyedia, string idBarang,int harga, int stok, string status) {
+    adrPenyedia pP = findPenyedia(LP, idPenyedia);
+    adrBarang pB = findBarang(LB, idBarang);
+    if (pP != NULL && pB != NULL) {
+        infotypePenawaran x;
+        x.harga = harga;
+        x.stok = stok;
+        x.status = status;
+        insertLastPenawaran(LR, createElmPenawaran(x, pP, pB));
     }
-
-    appendKRS(LM, LMK, "231001", "IF101", "KRS001", 7, 2026, "A");
-    appendKRS(LM, LMK, "231001", "IF103", "KRS002", 7, 2026, "A");
-    appendKRS(LM, LMK, "231002", "IF102", "KRS003", 7, 2026, "B");
-    appendKRS(LM, LMK, "231002", "IF103", "KRS004", 7, 2026, "B");
-    appendKRS(LM, LMK, "231003", "IF101", "KRS005", 7, 2026, "A");
-    appendKRS(LM, LMK, "231003", "IF104", "KRS006", 7, 2026, "A");
-    appendKRS(LM, LMK, "231004", "IF105", "KRS007", 7, 2026, "C");
-    appendKRS(LM, LMK, "231005", "IF102", "KRS008", 7, 2026, "B");
-    appendKRS(LM, LMK, "231004", "IF101", "KRS009", 7, 2026, "C");
-    appendKRS(LM, LMK, "231005", "IF103", "KRS010", 7, 2026, "B");
 }
 
-void dummyNilai(BST &T)
-/* I.S. T terdefinisi dan kosong
-   F.S. T berisi 10 data nilai akademik */
-{
-    const NilaiAkademik data[] = {
-        makeNilai(50, "231001", "IF101", 85, 80, 82, 88),
-        makeNilai(30, "231001", "IF103", 80, 75, 78, 82),
-        makeNilai(70, "231002", "IF102", 90, 85, 88, 92),
-        makeNilai(20, "231002", "IF103", 75, 78, 72, 80),
-        makeNilai(40, "231003", "IF101", 88, 90, 85, 87),
-        makeNilai(60, "231003", "IF104", 82, 80, 84, 86),
-        makeNilai(80, "231004", "IF105", 70, 75, 72, 78),
-        makeNilai(35, "231005", "IF102", 85, 82, 80, 84),
-        makeNilai(85, "231004", "IF101", 90, 88, 92, 94),
-        makeNilai(90, "231005", "IF103", 68, 70, 72, 74)
+// Sengaja ada status habis dan PO supaya barang tersebut engga muncul pada daftar barang yang bisa dibeli
+void dummyPenawaran(ListPenyedia &LP, ListBarang &LB, ListPenawaran &LR) {
+    tambahPenawaranDummy(LP, LB, LR, "P01", "B01",  45000, 20, "ready");
+    tambahPenawaranDummy(LP, LB, LR, "P01", "B02",  95000, 10, "ready");
+    tambahPenawaranDummy(LP, LB, LR, "P01", "B03", 250000,  0, "habis");
+    tambahPenawaranDummy(LP, LB, LR, "P02", "B04",  18000, 50, "ready");
+    tambahPenawaranDummy(LP, LB, LR, "P02", "B05", 320000,  5, "ready");
+    tambahPenawaranDummy(LP, LB, LR, "P02", "B01",  48000,  0, "PO");
+    tambahPenawaranDummy(LP, LB, LR, "P03", "B01",  42000, 15, "ready");
+    tambahPenawaranDummy(LP, LB, LR, "P03", "B03", 230000,  8, "ready");
+    tambahPenawaranDummy(LP, LB, LR, "P04", "B04",  16000, 30, "ready");
+    tambahPenawaranDummy(LP, LB, LR, "P05", "B02",  90000, 12, "ready");
+    tambahPenawaranDummy(LP, LB, LR, "P05", "B05", 310000,  6, "ready");
+    tambahPenawaranDummy(LP, LB, LR, "P05", "B04",  20000, 25, "ready");
+}
+
+// BST: transaksi, 11 data 
+// Urutan isi: pelanggan, id penyedia, id barang, jumlah, harga satuan, total harga, status bayar
+// Data dimasukkan lewat prosesTransaksi (bukan insertTransaksi langsung)
+// agar stok penawaran ikut berkurang. Harga satuan dan total pada array ditulis untuk kemudahan membaca, nilai yang tersimpan diambil dari 
+// penawaran sehingga harus sama dengan data pada dummyPenawaran
+
+void dummyTransaksi(ListPenyedia &LP, ListBarang &LB, ListPenawaran &LR, TreeTransaksi &T) {
+    infotypeTransaksi data[11] = {
+        {"Andi",  "P01", "B01", 2,  45000,  90000, "lunas"},
+        {"Bella", "P02", "B04", 5,  18000,  90000, "lunas"},
+        {"Citra", "P02", "B05", 1, 320000, 320000, "belum"},
+        {"Dewi",  "P03", "B03", 1, 230000, 230000, "lunas"},
+        {"Eko",   "P01", "B02", 3,  95000, 285000, "belum"},
+        {"Fajar", "P04", "B04", 4,  16000,  64000, "lunas"},
+        {"Gita",  "P03", "B01", 2,  42000,  84000, "lunas"},
+        {"Andi",  "P03", "B01", 3,  42000, 126000, "lunas"},
+        {"Bella", "P04", "B04", 2,  16000,  32000, "belum"},
+        {"Hana",  "P05", "B02", 2,  90000, 180000, "lunas"},
+        {"Ivan",  "P05", "B05", 1, 310000, 310000, "belum"}
     };
 
-    for (unsigned int i = 0; i < sizeof(data) / sizeof(data[0]); ++i) {
-        addressN node = createElemen(data[i]);
-        insertNode(T, node);
+    infotypeTransaksi hasil;
+    for (int i = 0; i < 11; i++) {
+        prosesTransaksi(LP, LB, LR, T, data[i].namaPelanggan, data[i].idPenyedia,
+                        data[i].idBarang, data[i].jumlahBarang, data[i].statusBayar, hasil);
     }
 }
+

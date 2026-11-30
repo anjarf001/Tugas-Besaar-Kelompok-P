@@ -1,23 +1,26 @@
 #ifndef DUMMY_H_INCLUDED
 #define DUMMY_H_INCLUDED
-#include "MLL-01/header/krs.h"
-#include "MLL-01/header/mahasiswa.h"
-#include "BST/header/nilaiBST.h"
 
-void dummyMahasiswa(ListMahasiswa &LM);
-/* I.S. LM terdefinisi dan kosong
-   F.S. LM berisi minimal 5 data mahasiswa */
+#include "MLL-02/header/penawaran.h"
+#include "BST/header/transaksiBST.h"
+#include "Khusus/header/khusus.h"   
 
-void dummyMatakuliah(ListMatakuliah &LMK);
-/* I.S. LMK terdefinisi dan kosong
-   F.S. LMK berisi minimal 5 data mata kuliah */
+void dummyPenyedia(ListPenyedia &LP);
+/* I.S. LP terdefinisi dan kosong
+   F.S. LP berisi minimal 5 data penyedia */
 
-void dummyKRS(ListMahasiswa &LM, ListMatakuliah &LMK);
-/* I.S. LM berisi 5 mahasiswa dan LMK berisi 5 mata kuliah
-   F.S. daftar KRS pada elemen mahasiswa berisi minimal 10 relasi ke mata kuliah */
+void dummyBarang(ListBarang &LB);
+/* I.S. LB terdefinisi dan kosong
+   F.S. LB berisi minimal 5 data barang */
 
-void dummyNilai(BST &T);
-/* I.S. T terdefinisi dan kosong
-   F.S. T berisi minimal 10 data nilai akademik */
+void dummyPenawaran(ListPenyedia &LP, ListBarang &LB, ListPenawaran &LR);
+/* I.S. LP berisi 5 penyedia, LB berisi 5 barang, dan LR terdefinisi dan kosong
+   F.S. LR berisi minimal 10 relasi penawaran antara penyedia dan barang
+        (dengan beragam harga, stok, dan status ready/habis/PO) */
+
+void dummyTransaksi(ListPenyedia &LP, ListBarang &LB, ListPenawaran &LR, TreeTransaksi &T);
+/* I.S. LP, LB, dan LR sudah berisi data dummy, T terdefinisi dan kosong
+   F.S. T berisi minimal 10 data transaksi (termasuk harga satuan kembar),
+        dibuat lewat prosesTransaksi sehingga stok penawaran ikut berkurang */
 
 #endif // DUMMY_H_INCLUDED

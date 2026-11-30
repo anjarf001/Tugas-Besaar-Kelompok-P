@@ -5,21 +5,30 @@
 using namespace std;
 
 int main()
-/* I.S. program mulai dijalankan
-   F.S. data dummy dimuat dan menu utama dijalankan */
 {
-    ListMahasiswa LM = {};
-    ListMatakuliah LMK = {};
-    BST T = {};
+    ListPenyedia LP;
+    ListBarang LB;
+    ListPenawaran LR;
+    TreeTransaksi T;
 
-    CreateList(LM);
-    CreateList(LMK);
-    CreateBST(T);
+    createListPenyedia(LP);
+    createListBarang(LB);
+    createListPenawaran(LR);
+    createTreeTransaksi(T);
 
-    dummyMahasiswa(LM);
-    dummyMatakuliah(LMK);
-    dummyKRS(LM, LMK);
-    dummyNilai(T);
+    dummyPenyedia(LP);
+    dummyBarang(LB);
+    dummyPenawaran(LP, LB, LR);
+    dummyTransaksi(LP, LB, LR, T);
 
-    menu(LM, LMK, T);
+    menu(LP, LB, LR, T);
+
+    // bebaskan seluruh memori sebelum program berakhir
+    // relasi dulu, baru penyedia dan barang yang ditunjuknya
+    hapusSemuaPenawaran(LR);
+    hapusSemuaPenyedia(LP);
+    hapusSemuaBarang(LB);
+    hapusSemuaTransaksi(T.root);
+
+    return 0;
 }
