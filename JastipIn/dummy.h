@@ -2,8 +2,7 @@
 #define DUMMY_H_INCLUDED
 
 #include "MLL-02/header/penawaran.h"
-#include "BST/header/transaksiBST.h"
-#include "Khusus/header/khusus.h"   
+#include "BST/header/transaksiBST.h"   
 
 void dummyPenyedia(ListPenyedia &LP);
 /* I.S. LP terdefinisi dan kosong
@@ -21,6 +20,6 @@ void dummyPenawaran(ListPenyedia &LP, ListBarang &LB, ListPenawaran &LR);
 void dummyTransaksi(ListPenyedia &LP, ListBarang &LB, ListPenawaran &LR, TreeTransaksi &T);
 /* I.S. LP, LB, dan LR sudah berisi data dummy, T terdefinisi dan kosong
    F.S. T berisi minimal 10 data transaksi (termasuk harga satuan kembar),
-        dibuat lewat prosesTransaksi sehingga stok penawaran ikut berkurang */
+        dan stok penawaran ikut berkurang sesuai jumlah yang dibeli */
 
 #endif // DUMMY_H_INCLUDED

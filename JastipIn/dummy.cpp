@@ -32,7 +32,7 @@ void dummyBarang(ListBarang &LB) {
 
 // RELASI: penawaran (DLL), 12 data
 // Fungsi bantu: mencari penyedia dan barang dulu, relasi hanya dibuat bila keduanya ditemukan
-void tambahPenawaranDummy(ListPenyedia &LP, ListBarang &LB, ListPenawaran &LR, string idPenyedia, string idBarang,int harga, int stok, string status) {
+void tambahPenawaranDummy(ListPenyedia &LP, ListBarang &LB, ListPenawaran &LR, string idPenyedia, string idBarang, int harga, int stok, string status) {
     adrPenyedia pP = findPenyedia(LP, idPenyedia);
     adrBarang pB = findBarang(LB, idBarang);
     if (pP != NULL && pB != NULL) {
@@ -81,10 +81,13 @@ void dummyTransaksi(ListPenyedia &LP, ListBarang &LB, ListPenawaran &LR, TreeTra
         {"Ivan",  "P05", "B05", 1, 310000, 310000, "belum"}
     };
 
-    infotypeTransaksi hasil;
     for (int i = 0; i < 11; i++) {
-        prosesTransaksi(LP, LB, LR, T, data[i].namaPelanggan, data[i].idPenyedia,
-                        data[i].idBarang, data[i].jumlahBarang, data[i].statusBayar, hasil);
+        adrPenyedia pP = findPenyedia(LP, data[i].idPenyedia);
+        adrBarang pB = findBarang(LB, data[i].idBarang);
+        adrPenawaran R = findPenawaran(LR, pP, pB);
+        if (R != NULL && R->info.status == "ready" && data[i].jumlahBarang <= R->info.stok) {
+            kurangiStokPenawaran(R, data[i].jumlahBarang);
+            insertTransaksi(T.root, createNodeTransaksi(data[i]));
+        }
     }
 }
-
