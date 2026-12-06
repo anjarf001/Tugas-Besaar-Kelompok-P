@@ -128,4 +128,25 @@ int printTransaksiHarga(adrTransaksi root, int hargaSatuan);
 void hapusSemuaTransaksi(adrTransaksi &root);
 /* I.S. terdefinisi tree BMK
    F.S. semua node dihapus dan memorinya dikembalikan, root bernilai NULL */
+
+
+// Perhitungan pada tree (rekursif, menelusuri seluruh node)
+int hitungPendapatanPenyedia(adrTransaksi root, string idPenyedia);
+/* I.S. terdefinisi tree BMK dan id penyedia
+   F.S. mengembalikan jumlah totalHarga seluruh transaksi milik penyedia tersebut,
+        0 jika tidak ada transaksi */
+
+int hitungPendapatanLunas(adrTransaksi root, string idPenyedia);
+/* I.S. terdefinisi tree BMK dan id penyedia
+   F.S. mengembalikan jumlah totalHarga transaksi penyedia tersebut yang statusnya lunas,
+        0 jika tidak ada */
+
+int totalNilaiTransaksi(adrTransaksi root);
+/* I.S. terdefinisi tree BMK
+   F.S. mengembalikan jumlah totalHarga seluruh transaksi, 0 jika tree kosong */
+
+int totalNilaiLunas(adrTransaksi root);
+/* I.S. terdefinisi tree BMK
+   F.S. mengembalikan jumlah totalHarga seluruh transaksi yang statusnya lunas,
+        0 jika tidak ada */
 #endif // TRANSAKSIBST_H_INCLUDED

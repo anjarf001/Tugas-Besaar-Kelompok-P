@@ -85,3 +85,46 @@ void hapusSemuaTransaksi(adrTransaksi &root) {
         dealokasiTransaksi(root);
     }
 }
+
+
+// Perhitungan pada tree
+int hitungPendapatanPenyedia(adrTransaksi root, string idPenyedia) {
+    if (root == NULL) {
+        return 0;
+    }
+    int total = hitungPendapatanPenyedia(root->left, idPenyedia)+ hitungPendapatanPenyedia(root->right, idPenyedia);
+    if (root->info.idPenyedia == idPenyedia) {
+        total = total + root->info.totalHarga;
+    }
+    return total;
+}
+
+int hitungPendapatanLunas(adrTransaksi root, string idPenyedia) {
+    if (root == NULL) {
+        return 0;
+    }
+    int total = hitungPendapatanLunas(root->left, idPenyedia)
+              + hitungPendapatanLunas(root->right, idPenyedia);
+    if (root->info.idPenyedia == idPenyedia && root->info.statusBayar == "lunas") {
+        total = total + root->info.totalHarga;
+    }
+    return total;
+}
+
+int totalNilaiTransaksi(adrTransaksi root) {
+    if (root == NULL) {
+        return 0;
+    }
+    return root->info.totalHarga + totalNilaiTransaksi(root->left) + totalNilaiTransaksi(root->right);
+}
+
+int totalNilaiLunas(adrTransaksi root) {
+    if (root == NULL) {
+        return 0;
+    }
+    int total = totalNilaiLunas(root->left) + totalNilaiLunas(root->right);
+    if (root->info.statusBayar == "lunas") {
+        total = total + root->info.totalHarga;
+    }
+    return total;
+}
