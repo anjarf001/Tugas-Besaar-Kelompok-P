@@ -107,7 +107,7 @@ void printPenawaran(ListPenawaran L);
 //baru oprasi primitif saja belum ada tambahan!!!
 //oprasi umum akan diisi oleh anjar
 
-// BAGIAN 2 : FUNGSIONAL UMUM MLL
+// Bagian 2 : Fungsional umum MLL
 // (operasi yang melibatkan ketiga list: penyedia, barang, penawaran)
 // diisii oleh anjar
 
@@ -161,12 +161,20 @@ void printSemuaPenyediaBeserta(ListPenyedia LP, ListPenawaran LR);
    F.S. menampilkan setiap penyedia beserta daftar barang yang ditawarkannya
         (tampilan khas MLL: parent lalu child-nya) */
 
-// ---------------------------------------------------------------------
-// PEMBERSIHAN MEMORI
-// ---------------------------------------------------------------------
+// Pembersih memori
 void hapusSemuaPenawaran(ListPenawaran &L);
 /* I.S. terdefinisi list LMK yang mungkin kosong
    F.S. semua elemen list dihapus dan memorinya dikembalikan, list menjadi kosong */
 
+// Ketersediaan & Stok
+int printBarangTersedia(ListPenawaran LR, adrPenyedia P);
+/* I.S. terdefinisi list penawaran LR (LMK) dan alamat penyedia P
+   F.S. menampilkan hanya barang milik P yang tersedia (status ready dan stok > 0)
+        lengkap dengan id, harga, dan stok, serta mengembalikan jumlah barang yang ditampilkan,
+        0 jika tidak ada barang tersedia */
+
+void kurangiStokPenawaran(adrPenawaran R, int jumlah);
+/* I.S. terdefinisi elemen penawaran R yang tersedia dan jumlah > 0 tidak melebihi stok R
+   F.S. stok R berkurang sebesar jumlah, jika stok menjadi 0 maka status R menjadi habis */
 
 #endif // KRS_H_INCLUDED

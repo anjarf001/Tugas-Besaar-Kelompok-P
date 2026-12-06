@@ -359,3 +359,34 @@ void hapusSemuaPenawaran(ListPenawaran &L){
     }
 }
 
+
+// Ketersediaan & Stok
+// Menampilkan hanya barang yang BOLEH dibeli: status "ready" dan stok > 0
+// Mengembalikan jumlah yang tampil, agar pemanggil tahu ada pilihan atau tidak
+int printBarangTersedia(ListPenawaran LR, adrPenyedia P) {
+    int n = 0;
+    adrPenawaran R = LR.first;
+    while (R != NULL) {
+        if (R->penyedia == P && R->info.status == "ready" && R->info.stok > 0) {
+            n++;
+            cout << "   " << n << ". [" << R->barang->info.id << "] "
+                 << R->barang->info.namaBarang
+                 << " | Harga: " << R->info.harga
+                 << " | Stok: " << R->info.stok << endl;
+        }
+        R = R->next;
+    }
+    if (n == 0) {
+        cout << "   (tidak ada barang tersedia)" << endl;
+    }
+    return n;
+}
+
+// Mengurangi stok setelah pembelian berhasil. Bila stok habis, status ikut berubah
+// Pengecekan (tersedia, jumlah <= stok) dilakukan oleh pemanggil sebelum fungsi ini
+void kurangiStokPenawaran(adrPenawaran R, int jumlah) {
+    R->info.stok = R->info.stok - jumlah;
+    if (R->info.stok == 0) {
+        R->info.status = "habis";
+    }
+}
