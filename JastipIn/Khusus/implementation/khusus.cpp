@@ -5,24 +5,25 @@
 // Urutan: pilih penyedia -> tampil barang yang TERSEDIA -> pilih barang -> input pembelian -> perbarui stok -> simpan transaksi (khusus2)
 // Semua pengecekan dilakukan SEBELUM stok diubah, sehingga bila gagal stok dan BST dijamin tidak berubah (tidak ada transaksi setengah jadi)
 void khusus1(ListPenyedia &LP, ListBarang &LB, ListPenawaran &LR, TreeTransaksi &T) {
-    // Pertama: pilih penyedia
-    if (LP.first == NULL) {
-        cout << "Belum ada data penyedia." << endl;
-        return;
-    }
+    // pertama: pilih penyedia
     printPenyedia(LP);
-    adrPenyedia P = findPenyedia(LP, bacaTeks("Pilih ID penyedia: "));
+    string idP, idB;
+    cout << "Pilih ID penyedia: ";
+    cin >> idP;
+    adrPenyedia P = findPenyedia(LP, idP);
     if (P == NULL) {
         cout << "Penyedia tidak ditemukan." << endl;
         return;
     }
 
-    // Kedua: hanya barang yang tersedia yang ditampilkan, lalu pilih
+    // kedua: hanya barang yang tersedia yang ditampilkan, lalu pilih
     cout << "Barang tersedia dari " << P->info.nama << ":" << endl;
     if (printBarangTersedia(LR, P) == 0) {
         return;
     }
-    adrBarang B = findBarang(LB, bacaTeks("Pilih ID barang: "));
+    cout << "Pilih ID barang: ";
+    cin >> idB;
+    adrBarang B = findBarang(LB, idB);
     if (B == NULL) {
         cout << "GAGAL: Barang tidak ditemukan." << endl;
         return;
@@ -37,8 +38,10 @@ void khusus1(ListPenyedia &LP, ListBarang &LB, ListPenawaran &LR, TreeTransaksi 
         return;
     }
 
-    // Ketiga: data pembelian (jumlah diperiksa terhadap stok sebelum lanjut)
-    int jumlah = bacaAngka("Jumlah beli: ");
+    // ketiga: data pembelian (jumlah diperiksa terhadap stok sebelum lanjut)
+    int jumlah;
+    cout << "Jumlah beli: ";
+    cin >> jumlah;
     if (jumlah <= 0) {
         cout << "GAGAL: Jumlah barang harus lebih dari 0." << endl;
         return;
@@ -47,13 +50,18 @@ void khusus1(ListPenyedia &LP, ListBarang &LB, ListPenawaran &LR, TreeTransaksi 
         cout << "GAGAL: Stok tidak mencukupi untuk jumlah yang diminta." << endl;
         return;
     }
-    string nama = bacaTeks("Nama pelanggan: ");
-    string status = bacaStatusBayar();
+    string nama, status;
+    cout << "Nama pelanggan: ";
+    cin.ignore();                                   // buang sisa Enter sebelum getline
+    getline(cin, nama);                             // getline agar nama boleh berspasi
+    cout << "Status pembayaran (lunas/belum): ";
+    cin >> status;
     if (status != "lunas" && status != "belum") {
-        return;                                     // input terputus, batalkan
+        cout << "GAGAL: Status pembayaran harus 'lunas' atau 'belum'." << endl;
+        return;
     }
 
-    // Keempat: transaksi berhasil -> bentuk transaksi, perbarui stok, simpan
+    // keempat: transaksi berhasil -> bentuk transaksi, perbarui stok, simpan
     infotypeTransaksi x;
     x.namaPelanggan = nama;
     x.idPenyedia = P->info.id;
