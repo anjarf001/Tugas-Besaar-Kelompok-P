@@ -1,4 +1,4 @@
-#include "../header/barang.h"
+#include "../../header/barang.h"
 bool isEmptyBarang(ListBarang L) {
     return L.first == NULL;
 }

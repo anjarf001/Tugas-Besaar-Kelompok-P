@@ -1,4 +1,4 @@
-#include "../header/penyedia.h"
+#include "../../header/penyedia.h"
 
 void createListPenyedia(ListPenyedia &L){
     L.first = NULL;
@@ -9,7 +9,7 @@ bool isEmptyPenyedia(ListPenyedia L){
     return L.first == NULL && L.last == NULL;
 }
 
-adrPenyedia createElmPenyedia(inoftypePenyedia x){
+adrPenyedia createElmPenyedia(infotypePenyedia x){
     adrPenyedia P = new elmPenyedia;
     P->info = x;
     P->next = NULL;
@@ -83,4 +83,5 @@ void hapusSemuaPenyedia(ListPenyedia &L){
     while (!isEmptyPenyedia(L)) {
         deleteFirstPenyedia(L, P);
         dealokasiPenyedia(P);
+    }
 }

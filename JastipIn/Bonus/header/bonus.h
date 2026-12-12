@@ -1,8 +1,10 @@
 #ifndef BONUS_H_INCLUDED
 #define BONUS_H_INCLUDED
-#include "../../MLL-01/header/krs.h"
-#include "../../MLL-01/header/mahasiswa.h"
-#include "../../BST/header/nilaiBST.h"
+#include "../../MLL-02/header/barang.h"
+#include "../../MLL-02/header/penyedia.h"
+#include "../../MLL-02/header/penawaran.h"
+#include "../../BST/header/transaksiBST.h"
+
 
 // 1. BARANG DENGAN PENJUALAN TERBANYAK
 int hitungTerjualBarang(adrTransaksi root, string idBarang);

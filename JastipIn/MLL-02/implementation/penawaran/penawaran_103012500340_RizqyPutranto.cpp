@@ -1,3 +1,5 @@
+#include "../../header/penawaran.h"
+
 // buat list kosong
 void createListPenawaran(ListPenawaran &L) {
     L.first = NULL;

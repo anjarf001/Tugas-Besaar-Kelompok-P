@@ -38,7 +38,7 @@ void createTreeTransaksi(TreeTransaksi &T);     // inisialisasi tree baru dalam 
 /* I.S. sembarang
    F.S. terbentuk tree kosong: root bernilai NULL */
 
-bool isEmptyTreeTransaksi(TreeTransaksi T);`    // Mengecek apakah tree masih kosong (mengembalikan true jika root == NULL)
+bool isEmptyTreeTransaksi(TreeTransaksi T);    // Mengecek apakah tree masih kosong (mengembalikan true jika root == NULL)
 /* I.S. terdefinisi tree BMK
    F.S. mengembalikan true jika tree kosong dan false jika tree tidak kosong */
 

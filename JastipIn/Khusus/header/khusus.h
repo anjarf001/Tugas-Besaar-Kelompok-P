@@ -2,6 +2,8 @@
 #define KHUSUS_H_INCLUDED
 #include "../../MLL-02/header/penawaran.h"
 #include "../../BST/header/transaksiBST.h"
+#include "../../MLL-02/header/penyedia.h"
+#include "../../MLL-02/header/barang.h"
 
 void khusus1(ListPenyedia &LP, ListBarang &LB, ListPenawaran &LR, TreeTransaksi &T);
 /* I.S. -

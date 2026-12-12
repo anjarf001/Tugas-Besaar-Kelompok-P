@@ -5,7 +5,7 @@
 
 using namespace std;
 
-struct infotypebarang {
+struct infotypeBarang {
    string id, namabarang, kategori;
 };
 
@@ -13,7 +13,7 @@ typedef  struct elmBarang *adrBarang;   // variabel alias untuk pointer
 
 // kerangka dari elemen list
 struct elmBarang {
-   infotypebarang info;
+   infotypeBarang info;
    adrBarang next;
 };
 
@@ -85,7 +85,7 @@ void printBarang(ListBarang L);
 
 // pencarian sebuah elemen list
 adrBarang findBarang(ListBarang L, string id);
-/* I.S. list dan kode mata kuliah terdefinisi
+/* I.S. list dan id barang terdefinisi
    F.S. mengembalikan alamat elemen yang cocok atau NULL jika tidak ditemukan */
 
 // menghapus semua elemen barang

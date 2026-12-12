@@ -17,7 +17,7 @@ typedef  struct elmPenyedia *adrPenyedia;   // variabel alias untuk pointer
 // kerangka dari elemen list
 struct elmPenyedia
 {
-    inoftypePenyedia info; //isi data penyedia
+    infotypePenyedia info; //isi data penyedia
     adrPenyedia next; // pointer ke elemen berikutnya
     adrPenyedia prev; // pointer ke elemen sebelumnya
 };
@@ -38,7 +38,7 @@ bool isEmptyPenyedia(ListPenyedia L);
 /* I.S. terdefinisi list LMK
    F.S. mengembalikan true jika list kosong dan false jika list tidak kosong */
 
-adrPenyedia createElmPenyedia(inoftypePenyedia x);
+adrPenyedia createElmPenyedia(infotypePenyedia x);
 /* I.S. terdefinisi info x
    F.S. mengembalikan alamat elemen baru yang sudah dialokasi
         dengan info berisi x, next dan prev bernilai NULL */
@@ -100,4 +100,4 @@ void hapusSemuaPenyedia(ListPenyedia &L);
 /* I.S. terdefinisi list LMK yang mungkin kosong   
    F.S. semua elemen list dihapus dan memori dikembalikan ke sistem */
    
-#endif // MAHASISWA_H_INCLUDED
+#endif // PENYEDIA_H_INCLUDED

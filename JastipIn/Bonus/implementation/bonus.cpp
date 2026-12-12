@@ -1,4 +1,5 @@
 #include "../header/bonus.h"
+#include <cctype>
 
 // 1. BARANG DENGAN PENJUALAN TERBANYAK
 // Ukuran "penjualan" = jumlah unit barang (jumlahBarang), bukan banyaknya transaksi
@@ -57,7 +58,7 @@ void printPenyediaTermurah(ListBarang LB, ListPenawaran LR, string idBarang) {
     int termurah = 0;
     adrPenawaran R = LR.first;
     while (R != NULL) {
-        if (R->barang == B && R->info.status == "ready" && R->info.stok > 0) {
+        if (R->barang == B && hurufKecil(R->info.status) == "ready" && R->info.stok > 0) {
             if (!ada || R->info.harga < termurah) {
                 termurah = R->info.harga;
                 ada = true;
@@ -73,7 +74,7 @@ void printPenyediaTermurah(ListBarang LB, ListPenawaran LR, string idBarang) {
     cout << "Penawaran termurah untuk " << B->info.namaBarang << ":" << endl;
     R = LR.first;
     while (R != NULL) {
-        if (R->barang == B && R->info.status == "ready" && R->info.stok > 0
+        if (R->barang == B && hurufKecil(R->info.status) == "ready" && R->info.stok > 0
             && R->info.harga == termurah) {
             cout << " - " << R->penyedia->info.nama << " (" << R->penyedia->info.kota << ")"
                  << " | Harga: Rp " << R->info.harga

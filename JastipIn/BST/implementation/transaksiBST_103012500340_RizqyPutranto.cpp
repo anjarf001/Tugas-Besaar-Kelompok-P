@@ -105,7 +105,7 @@ int hitungPendapatanLunas(adrTransaksi root, string idPenyedia) {
     }
     int total = hitungPendapatanLunas(root->left, idPenyedia)
               + hitungPendapatanLunas(root->right, idPenyedia);
-    if (root->info.idPenyedia == idPenyedia && root->info.statusBayar == "lunas") {
+    if (root->info.idPenyedia == idPenyedia && (root->info.statusBayar == "Lunas" || root->info.statusBayar == "lunas")) {
         total = total + root->info.totalHarga;
     }
     return total;
@@ -123,7 +123,7 @@ int totalNilaiLunas(adrTransaksi root) {
         return 0;
     }
     int total = totalNilaiLunas(root->left) + totalNilaiLunas(root->right);
-    if (root->info.statusBayar == "lunas") {
+    if (root->info.statusBayar == "lunas" || root->info.statusBayar == "Lunas") {
         total = total + root->info.totalHarga;
     }
     return total;

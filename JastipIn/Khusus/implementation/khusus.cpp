@@ -1,5 +1,3 @@
-#ifndef KHUSUS_H_INCLUDED
-#define KHUSUS_H_INCLUDED
 #include "../header/khusus.h"
 #include "../../interface.h"
 
@@ -8,6 +6,10 @@
 // Semua pengecekan dilakukan SEBELUM stok diubah, sehingga bila gagal stok dan BST dijamin tidak berubah (tidak ada transaksi setengah jadi)
 void khusus1(ListPenyedia &LP, ListBarang &LB, ListPenawaran &LR, TreeTransaksi &T) {
     // Pertama: pilih penyedia
+    if (LP.first == NULL) {
+        cout << "Belum ada data penyedia." << endl;
+        return;
+    }
     printPenyedia(LP);
     adrPenyedia P = findPenyedia(LP, bacaTeks("Pilih ID penyedia: "));
     if (P == NULL) {

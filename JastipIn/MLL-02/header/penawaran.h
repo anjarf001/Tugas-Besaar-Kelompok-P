@@ -177,4 +177,4 @@ void kurangiStokPenawaran(adrPenawaran R, int jumlah);
 /* I.S. terdefinisi elemen penawaran R yang tersedia dan jumlah > 0 tidak melebihi stok R
    F.S. stok R berkurang sebesar jumlah, jika stok menjadi 0 maka status R menjadi habis */
 
-#endif // KRS_H_INCLUDED
+#endif // PENAWARAN_H_INCLUDED
