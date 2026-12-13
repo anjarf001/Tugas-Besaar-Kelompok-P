@@ -46,3 +46,27 @@ void deleteAfterBarang(ListBarang &L, adrBarang Prec, adrBarang &P){
     Prec->next = P->next;
     P->next = NULL;
 }
+
+void printBarang(ListBarang L) {
+    if (isEmptyBarang(L)) {
+        cout << "Data barang kosong." << endl;
+        return;
+    }
+    adrBarang P = L.first;
+    int i = 1;
+    while (P != NULL ) {
+        cout << i << ". ID: " << P->info.id
+             << " | Nama: " << P->info.namaBarang
+             << " | Kategori: " << P->info.kategori << endl;
+        P = P->next;
+        i++;
+    }
+}
+
+void hapusSemuaBarang(ListBarang &L) {
+    adrBarang P;
+    while (!isEmptyBarang(L)) {
+        deleteFirstBarang(L, P);
+        dealokasiBarang(P);
+    }
+}

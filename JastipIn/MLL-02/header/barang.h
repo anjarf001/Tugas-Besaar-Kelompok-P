@@ -6,7 +6,7 @@
 using namespace std;
 
 struct infotypeBarang {
-   string id, namabarang, kategori;
+   string id, namaBarang, kategori;
 };
 
 typedef  struct elmBarang *adrBarang;   // variabel alias untuk pointer

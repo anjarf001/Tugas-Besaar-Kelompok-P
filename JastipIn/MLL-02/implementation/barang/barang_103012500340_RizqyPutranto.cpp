@@ -34,21 +34,7 @@ void deleteFirstBarang(ListBarang &L, adrBarang &P) {
     P->next = NULL;                     // putus P dari list
 }
 
-void printBarang(ListBarang L) {
-    if (isEmptyBarang(L)) {
-        cout << "Data barang kosong." << endl;
-        return;
-    }
-    adrBarang P = L.first;
-    int i = 1;
-    while (P != NULL ) {
-        cout << i << ". ID: " << P->info.id
-             << " | Nama: " << P->info.namaBarang
-             << " | Kategori: " << P->info.kategori << endl;
-        P = P->next;
-        i++;
-    }
-}
+
 adrBarang findBarang(ListBarang L, string id) {
     adrBarang P = L.first;
     while (P != NULL) {
@@ -58,12 +44,4 @@ adrBarang findBarang(ListBarang L, string id) {
         P = P->next;
     }
     return NULL;
-}
-
-void hapusSemuaBarang(ListBarang &L) {
-    adrBarang P;
-    while (!isEmptyBarang(L)) {
-        deleteFirstBarang(L, P);
-        dealokasiBarang(P);
-    }
 }
