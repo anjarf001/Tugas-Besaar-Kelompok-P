@@ -1,5 +1,6 @@
 #include "../../header/barang.h"
 
+// SLL Insert Last: kalau kosong langsung jadi first, kalau tidak loop sampai elemen terakhir
 void insertLastBarang(ListBarang &L, adrBarang P){
     if (isEmptyBarang(L)) {
         L.first = P;
@@ -12,6 +13,7 @@ void insertLastBarang(ListBarang &L, adrBarang P){
     }
 }
 
+// SLL Delete Last: 1 elemen pakai deleteFirst; >1 elemen loop sampai 1 elemen sebelum terakhir (Q->next->next)
 void deleteLastBarang(ListBarang &L, adrBarang &P){
     P = NULL;
     if (isEmptyBarang(L)) {
@@ -29,6 +31,7 @@ void deleteLastBarang(ListBarang &L, adrBarang &P){
     }
 }
 
+// SLL Insert After: sambungkan P ke elemen setelah Prec dulu, baru Prec menunjuk ke P
 void insertAfterBarang(ListBarang &L, adrBarang Prec, adrBarang P){
     if (isEmptyBarang(L) || Prec == NULL) {
         return;                         // list kosong / Prec tidak valid, batalkan
@@ -37,6 +40,7 @@ void insertAfterBarang(ListBarang &L, adrBarang Prec, adrBarang P){
     Prec->next = P;
 }
 
+// SLL Delete After: simpan Prec->next ke P, lompati P (Prec->next = P->next), lalu putus P->next
 void deleteAfterBarang(ListBarang &L, adrBarang Prec, adrBarang &P){
     P = NULL;
     if (isEmptyBarang(L) || Prec == NULL || Prec->next == NULL) {
@@ -47,6 +51,7 @@ void deleteAfterBarang(ListBarang &L, adrBarang Prec, adrBarang &P){
     P->next = NULL;
 }
 
+// Traversal SLL dari first sampai NULL untuk menampilkan seluruh data barang
 void printBarang(ListBarang L) {
     if (isEmptyBarang(L)) {
         cout << "Data barang kosong." << endl;
@@ -63,6 +68,7 @@ void printBarang(ListBarang L) {
     }
 }
 
+// Bersihkan seluruh list barang: lepas dari depan berulang ulang lalu dealokasi memori
 void hapusSemuaBarang(ListBarang &L) {
     adrBarang P;
     while (!isEmptyBarang(L)) {

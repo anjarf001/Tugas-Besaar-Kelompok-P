@@ -2,32 +2,32 @@
 #include <cmath>
 #include <stdexcept>
 
-
+// inisialisasi tree baru dalam keadaan kosong (root = NULL)
 void createTreeTransaksi(TreeTransaksi &T){
     T.root = NULL;
-}     // inisialisasi tree baru dalam keadaan kosong (root = NULL)
+}     
 
-
+// cek apakah tree masih kosong (true jika root == NULL)
 bool isEmptyTreeTransaksi(TreeTransaksi T){
     return T.root == NULL;
-}   // Mengecek apakah tree masih kosong (mengembalikan true jika root == NULL)
+}   
 
-
+// alokasi node transaksi baru di heap (left dan right awal = NULL)
 adrTransaksi createNodeTransaksi(infotypeTransaksi x){
     adrTransaksi P = new nodeTransaksi;
     P->info = x;
     P->left = NULL;
     P->right = NULL;
     return P;
-}      // Alokasi memori untuk membuat satu node transaksi baru beserta datanya (left & right = NULL)
+}      
 
-
+ // menghapus memori node yang sudah tidak terpakai agar tidak terjadi memory leak
 void dealokasiTransaksi(adrTransaksi &P){
     delete P;
     P = NULL;
-}       // menghapus memori node yang sudah tidak terpakai agar tidak terjadi memory leak
+}      
 
-//insert
+// BST Insert rekursif (key: hargaSatuan): lebih kecil -> kiri, sama/lebih besar -> kanan
 void insertTransaksi(adrTransaksi &root, adrTransaksi P){
     if (root == NULL) {
         root = P;
@@ -38,7 +38,7 @@ void insertTransaksi(adrTransaksi &root, adrTransaksi P){
     }
 }
 
-// search
+// BST Search rekursif berdasarkan hargaSatuan (bagi ruang pencarian kiri/kanan)
 adrTransaksi findTransaksi(adrTransaksi root, int hargaSatuan){
     if (root == NULL || root->info.hargaSatuan == hargaSatuan) {
         return root;
@@ -47,9 +47,9 @@ adrTransaksi findTransaksi(adrTransaksi root, int hargaSatuan){
         return findTransaksi(root->left, hargaSatuan);
     }
     return findTransaksi(root->right, hargaSatuan);
-}    // Mencari node transaksi berdasarkan key hargaSatuan (lebih cepat karena membagi ruang pencarian)
+}    
 
-
+ // Mencari transaksi dengan hargaSatuan termurah (menelusuri cabang paling kiri)
 adrTransaksi findMinTransaksi(adrTransaksi root){
     if (root == NULL) {
         return NULL;
@@ -58,9 +58,9 @@ adrTransaksi findMinTransaksi(adrTransaksi root){
         root = root->left;
     }
     return root;
-}      // Mencari transaksi dengan hargaSatuan termurah (menelusuri cabang paling kiri)
+}      
 
-
+// Mencari transaksi dengan hargaSatuan termahal (menelusuri cabang paling kanan)
 adrTransaksi findMaxTransaksi(adrTransaksi root){
     if (root == NULL) {
         return NULL;
@@ -69,11 +69,10 @@ adrTransaksi findMaxTransaksi(adrTransaksi root){
         root = root->right;
     }
     return root;
-}      // Mencari transaksi dengan hargaSatuan termahal (menelusuri cabang paling kanan)
+}      
 
 
-
-// delete
+// BST Delete rekursif — 3 kasus: (1) daun langsung hapus, (2) 1 anak ganti anaknya, (3) 2 anak ganti min subtree kanan
 void deleteTransaksi(adrTransaksi &root, int hargaSatuan){
     if (root == NULL) {
         return;                                     // data tidak ditemukan
