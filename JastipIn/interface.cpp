@@ -326,7 +326,9 @@ void menuFiturUmumTransaksi(ListPenyedia &, ListBarang &, ListPenawaran &, TreeT
                     break;
                 }
                 int j;
-                cout << "1. In-order (terurut harga)  2. Pre-order  3. Post-order" << endl;
+                cout << "1. In-order (Terkecil -> Terbesar)" << endl; 
+                cout << "2. Pre-order(Akar dulu/Atas -> Bawah)"<< endl;  
+                cout << "3. Post-order(Anak dulu/Bawah -> Atas)"<< endl;
                 cout << "Pilih : ";
                 cin >> j;
                 if (j == 2) {
