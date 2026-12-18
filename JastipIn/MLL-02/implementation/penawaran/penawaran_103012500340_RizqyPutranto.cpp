@@ -54,7 +54,7 @@ void insertLastPenawaran(ListPenawaran &L, adrPenawaran P) {
     }
 }
 
-// INSERT AFTER: sisip P setelah Prec (bila Prec elemen terakhir = insertLast)
+// Insert After: sisip P setelah Prec (bila Prec elemen terakhir = insertLast)
 void insertAfterPenawaran(ListPenawaran &L, adrPenawaran Prec, adrPenawaran P) {
     if (isEmptyPenawaran(L) || Prec == NULL) {
         return;
@@ -69,7 +69,7 @@ void insertAfterPenawaran(ListPenawaran &L, adrPenawaran Prec, adrPenawaran P) {
     }
 }
 
-// DELETE FIRST: lepas elemen pertama (kasus: kosong / satu elemen / banyak)
+// Delete First: lepas elemen pertama (kasus: kosong / satu elemen / banyak)
 void deleteFirstPenawaran(ListPenawaran &L, adrPenawaran &P) {
     P = NULL;
     if (isEmptyPenawaran(L)) {
@@ -86,7 +86,7 @@ void deleteFirstPenawaran(ListPenawaran &L, adrPenawaran &P) {
     }
 }
 
-// DELETE LAST: lepas elemen terakhir (kasus: kosong / satu elemen / banyak)
+// Delete Last: lepas elemen terakhir (kasus: kosong / satu elemen / banyak)
 void deleteLastPenawaran(ListPenawaran &L, adrPenawaran &P) {
     P = NULL;
     if (isEmptyPenawaran(L)) {
@@ -103,7 +103,7 @@ void deleteLastPenawaran(ListPenawaran &L, adrPenawaran &P) {
     }
 }
 
-// DELETE AFTER: lepas elemen tepat setelah Prec
+// Delete After: lepas elemen tepat setelah Prec
 void deleteAfterPenawaran(ListPenawaran &L, adrPenawaran Prec, adrPenawaran &P) {
     P = NULL;
     if (isEmptyPenawaran(L) || Prec == NULL || Prec->next == NULL) {
@@ -120,7 +120,7 @@ void deleteAfterPenawaran(ListPenawaran &L, adrPenawaran Prec, adrPenawaran &P) 
     }
 }
 
-// DELETE ELM: lepas elemen Q di posisi manapun.
+// Delete Elm: lepas elemen Q di posisi manapun.
 // Dipakai saat penghapusan cascade, karena elemen yang dihapus
 // bisa berada di awal, tengah, atau akhir list.
 // Trik DLL: predecessor Q bisa langsung diambil lewat Q->prev
@@ -138,7 +138,9 @@ void deleteElmPenawaran(ListPenawaran &L, adrPenawaran Q, adrPenawaran &P) {
     }
 }
 
-// FIND: sebuah penawaran dikenali dari PASANGAN penyedia dan barang
+// Find: sebuah penawaran dikenali dari pasangan penyedia dan barang
+// Perbandingan memakai alamat (pointer), bukan id, karena elemen relasi menyimpan alamat parent dan child
+//(dipakai untuk mencegah penawaran ganda pada hubungkanPenawaran
 adrPenawaran findPenawaran(ListPenawaran L, adrPenyedia P, adrBarang B) {
     adrPenawaran R = L.first;
     while (R != NULL) {
@@ -150,7 +152,7 @@ adrPenawaran findPenawaran(ListPenawaran L, adrPenyedia P, adrBarang B) {
     return NULL;
 }
 
-// PRINT: tampilkan seluruh penawaran dengan nama penyedia dan nama barang
+// Print: tampilkan seluruh penawaran dengan nama penyedia dan nama barang
 void printPenawaran(ListPenawaran L) {
     if (isEmptyPenawaran(L)) {
         cout << "Data penawaran kosong." << endl;
